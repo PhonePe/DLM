@@ -40,6 +40,16 @@ Choose the module for your storage backend. Each backend module brings `dlm-core
 </dependency>
 ```
 
+### ZooKeeper
+
+```xml
+<dependency>
+  <groupId>com.phonepe</groupId>
+  <artifactId>dlm-zookeeper</artifactId>
+  <version>${dlm.version}</version>
+</dependency>
+```
+
 Use `dlm-core` directly only when implementing a custom `ILockStore`.
 
 > Replace `${dlm.version}` with the latest version from [Maven Central](https://central.sonatype.com/namespace/com.phonepe) or [GitHub Releases](https://github.com/PhonePe/DLM/releases).
@@ -217,3 +227,4 @@ Detailed documentation is available at **https://phonepe.github.io/DLM/**
 - [Locking Semantics](https://phonepe.github.io/DLM/locking/)
 - [Aerospike Backend](https://phonepe.github.io/DLM/storages/aerospike/)
 - [HBase Backend](https://phonepe.github.io/DLM/storages/hbase/)
+- [ZooKeeper Backend](https://phonepe.github.io/DLM/storages/zookeeper/)

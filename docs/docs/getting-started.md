@@ -5,7 +5,8 @@
 - **Java 17** or later.
 - One of the supported storage backends:
     - An **Aerospike** cluster reachable from application nodes, or
-    - An **HBase** cluster reachable from application nodes.
+    - An **HBase** cluster reachable from application nodes, or
+    - **ZooKeeper**/Curator setup when building a custom `ILockStore` on top of `dlm-zookeeper`.
 
 ## Add dependency
 
@@ -27,6 +28,16 @@ Choose the module for the storage backend used by your application. The selected
     <dependency>
       <groupId>com.phonepe</groupId>
       <artifactId>dlm-hbase</artifactId>
+      <version>${dlm.version}</version>
+    </dependency>
+    ```
+
+=== "ZooKeeper"
+
+    ```xml
+    <dependency>
+      <groupId>com.phonepe</groupId>
+      <artifactId>dlm-zookeeper</artifactId>
       <version>${dlm.version}</version>
     </dependency>
     ```
@@ -93,4 +104,4 @@ lockManager.destroy();
 
 - [Usage](usage.md) — initialization, lock timing configuration, API overloads, error handling.
 - [Locking Semantics](locking.md) — defaults, retry behavior, lock levels.
-- [Storage Backends](storages/aerospike.md) — Aerospike and HBase details.
+- [Storage Backends](storages/aerospike.md) — Aerospike, HBase, and ZooKeeper module details.

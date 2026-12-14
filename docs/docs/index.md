@@ -10,7 +10,7 @@ In service-oriented architectures, concurrent access to shared resources is inev
 
 - **Exclusive locking** — only one holder at a time per lock identity.
 - **Lock levels** — `DC` (single data center) and `XDC` (cross data center).
-- **Pluggable storage backends** — Aerospike and HBase out of the box.
+- **Pluggable storage backends** — Aerospike and HBase out of the box, with ZooKeeper module scaffolding available.
 - **Blocking and non-blocking acquisition** — choose between immediate-fail (`tryAcquireLock`) or wait-with-timeout (`acquireLock`).
 - **Automatic TTL** — every lock has a time-to-live; the lock expires even if the holder crashes.
 - **Configurable lock timing** — tune TTL, wait timeout, and retry interval per `LockBase` via `LockConfiguration`.
@@ -68,4 +68,4 @@ Each lock identity is scoped to a **client**. Internally the lock ID is stored a
 - [Getting Started](getting-started.md) — dependency setup, prerequisites, building locally.
 - [Usage](usage.md) — initialization, acquisition, release, cleanup.
 - [Locking Semantics](locking.md) — API reference, defaults, retry behavior, error codes.
-- [Storage Backends](storages/aerospike.md) — Aerospike and HBase internals.
+- [Storage Backends](storages/aerospike.md) — Aerospike, HBase, and ZooKeeper module details.

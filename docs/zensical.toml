@@ -11,7 +11,8 @@ nav = [
   {"Locking Semantics" = "locking.md"},
   {"Storage Backends" = [
     {"Aerospike" = "storages/aerospike.md"},
-    {"HBase" = "storages/hbase.md"}
+    {"HBase" = "storages/hbase.md"},
+    {"ZooKeeper" = "storages/zookeeper.md"}
   ]}
 ]
 

@@ -19,6 +19,7 @@
         <module>dlm-core</module>
         <module>dlm-aerospike</module>
         <module>dlm-hbase</module>
+        <module>dlm-zookeeper</module>
     </modules>
 
     <scm child.scm.connection.inherit.append.path="false"

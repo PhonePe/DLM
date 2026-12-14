@@ -47,6 +47,21 @@
     lockManager.initialize();
     ```
 
+=== "ZooKeeper"
+
+    ```java
+    DistributedLockManager lockManager = DistributedLockManager.builder()
+        .clientId("CLIENT_ID")
+        .farmId("FA1")
+        .lockBase(LockBase.builder()
+            .mode(LockMode.EXCLUSIVE)
+            .lockStore(new ZookeeperStore(curatorFramework))
+            .build())
+        .build();
+
+    lockManager.initialize();
+    ```
+
 === "With custom lock timing"
 
     ```java
@@ -282,6 +297,7 @@ lockManager.destroy();
 
 - For **Aerospike**, this calls `aerospikeClient.close()`.
 - For **HBase**, this calls `connection.close()`.
+- For **ZooKeeper**, this closes the `CuratorFramework` used by `ZookeeperStore`.
 
 !!! danger
     Failing to call `destroy()` may leave dangling connections to the storage backend.
